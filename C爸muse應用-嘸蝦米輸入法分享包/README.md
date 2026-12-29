@@ -1,8 +1,8 @@
-# 嘸蝦米 iPhone 分享包
+# 嘸蝦米 iPhone 分享包（iPhone＋Mac 雙平台）
 
-把 iOS 內建沒有的「嘸蝦米輸入法」，用免費、合法的方式帶進 iPhone。
+把 iOS 內建沒有的「嘸蝦米輸入法」，用免費、合法的方式帶進 iPhone；同一套檔案也可以裝上 Mac。
 
-做法：用開源的 RIME 引擎鍵盤 App「倉輸入法（Hamster）」當殼，匯入嘸蝦米的設定檔與碼表，重新部署後就能在任何 App 裡用嘸蝦米打字。本包同時是自用安裝包與分享包——把本包給你的 AI（Muse 或其他助理），它就能照步驟帶你裝好。
+做法：用開源的 RIME 引擎當殼——iPhone 用鍵盤 App「倉輸入法（Hamster）」、Mac 用「鼠鬚管（Squirrel）」——匯入嘸蝦米的設定檔與碼表，重新部署後就能用嘸蝦米打字。設定檔與碼表兩個平台共用。本包同時是自用安裝包與分享包——把本包給你的 AI（Muse 或其他助理），它就能照步驟帶你裝好。
 
 ## 前置條件
 
@@ -33,6 +33,26 @@
 7. 到任何可以打字的地方，長按地球鍵切換到 Hamster，開始用嘸蝦米打字。
 
 備註：也可以用「檔案」App 手動把兩個檔案拷進 Hamster 的 Rime 資料夾再重新部署，但實測容易發生新舊檔混淆、同名存成副本等問題；導入方案選 zip 的作法最可靠。若日後按了 Hamster 的「RIME 重設」，方案清單會回到預設，只要再用導入方案把 zip 匯入一次即可。
+
+## Mac 版安裝步驟（鼠鬚管 Squirrel）
+
+Mac 用同樣兩個檔案（`boshiamy.schema.yaml` ＋ `boshiamy.dict.yaml`），不需要 zip：
+
+1. 安裝「鼠鬚管（Squirrel）」：到 RIME 官網（rime.im）下載安裝，或用 Homebrew 指令 `brew install --cask squirrel`。裝好後若輸入法選單沒出現，到「系統設定 → 鍵盤 → 輸入方式」把鼠鬚管加進來（或登出再登入一次）。
+2. 打開 RIME 用戶資料夾：Finder →「前往」→「前往檔案夾」→ 輸入 `~/Library/Rime`。
+3. 把 `boshiamy.schema.yaml` 與 `boshiamy.dict.yaml` 放進這個資料夾。
+4. 在同一個資料夾建立（或編輯）`default.custom.yaml`，內容如下，讓鼠鬚管啟用嘸蝦米（若檔案裡已有其他 patch 內容，把 schema_list 併進去即可）：
+
+```yaml
+patch:
+  schema_list:
+    - schema: boshiamy
+```
+
+5. 點選單列的鼠鬚管圖示 →「重新部署」，等它編譯完成。
+6. 切換到鼠鬚管輸入法，按 Ctrl+`（或 F4）打開方案選單，選「嘸蝦米」，開始打字。
+
+Mac 注意事項：實體鍵盤就是 Mac 的主場，沒有 iPhone 那個外接鍵盤限制；部署或選單裡看不到嘸蝦米時，先檢查 `default.custom.yaml` 的 schema_list 與兩個檔案是否都在 `~/Library/Rime` 第一層。
 
 ## 驗收清單
 
